@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI Automation Service Dashboard - Premium AI Agent Solutions">
+  <title>AutoAI | Intelligent Automation</title>
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <!-- Fluid Header: Transforms into Dynamic Island pill on scroll -->
+  <header class="site-header" id="header">
+    <div class="header-content">
+      <a href="#" class="logo">
+        <span class="logo-icon">◆</span>
+        <span class="logo-text">AutoAI</span>
+      </a>
+      <nav class="main-nav">
+        <a href="#services">Services</a>
+        <a href="#status">Status</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <!-- Dynamic Island pill (visible when scrolled) -->
+    <div class="dynamic-island">
+      <span class="island-logo">◆</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- Scroll-Driven Hero: Scales smoothly as user scrolls -->
+    <section class="hero" id="hero">
+      <div class="hero-content">
+        <p class="hero-eyebrow">Intelligent Automation</p>
+        <h1>AI that works<br>while you don't.</h1>
+        <p class="hero-description">Deploy autonomous agents that scale your operations 24/7.</p>
+        <div class="hero-cta">
+          <a href="#services" class="btn btn-primary">Explore Agents</a>
+          <a href="#contact" class="btn btn-secondary">Get Started</a>
+        </div>
+      </div>
+      <!-- Hero visual element that scales with scroll -->
+      <div class="hero-visual">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+      </div>
+    </section>
+
+    <!-- Glassmorphism Bento Grid -->
+    <section id="services" class="bento-section">
+      <h2>Our AI Agents</h2>
+      <p class="section-subtitle">Powerful automation. Beautifully simple.</p>
+
+      <div class="bento-grid">
+        <!-- Card 1: Email Automation -->
+        <article class="bento-card card-email">
+          <div class="card-glass"></div>
+          <div class="card-content">
+            <div class="card-icon">✉</div>
+            <h3>Email Automation</h3>
+            <p>Smart inbox management with AI-powered responses and intelligent categorization.</p>
+            <div class="card-meta">
+              <span class="badge">Most Popular</span>
+              <span class="price">From $49/mo</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2: Lead Scraper -->
+        <article class="bento-card card-lead">
+          <div class="card-glass"></div>
+          <div class="card-content">
+            <div class="card-icon">🔍</div>
+            <h3>Lead Scraper</h3>
+            <p>Automatically extract and qualify leads from websites and social platforms.</p>
+            <div class="card-meta">
+              <span class="badge hot">Trending</span>
+              <span class="price">From $79/mo</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3: n8n Workflow -->
+        <article class="bento-card card-workflow">
+          <div class="card-glass"></div>
+          <div class="card-content">
+            <div class="card-icon">⚡</div>
+            <h3>n8n Workflow</h3>
+            <p>Custom automation workflows integrated seamlessly with your existing tools.</p>
+            <div class="card-meta">
+              <span class="badge">Enterprise</span>
+              <span class="price">Custom</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 4: Data Analytics -->
+        <article class="bento-card card-analytics">
+          <div class="card-glass"></div>
+          <div class="card-content">
+            <div class="card-icon">📊</div>
+            <h3>Data Analytics</h3>
+            <p>Real-time insights and predictive analytics powered by machine learning.</p>
+            <div class="card-meta">
+              <span class="badge new">New</span>
+              <span class="price">From $99/mo</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 5: System Health (Live Status) -->
+        <article id="status" class="bento-card card-health">
+          <div class="card-glass"></div>
+          <div class="card-content">
+            <div class="health-indicator">
+              <div class="pulse-ring"></div>
+              <div class="status-dot"></div>
+            </div>
+            <h3>System Health</h3>
+            <p>All systems operational</p>
+            <div class="health-stats">
+              <div class="stat">
+                <span class="stat-value">99.9%</span>
+                <span class="stat-label">Uptime</span>
+              </div>
+              <div class="stat">
+                <span class="stat-value">24ms</span>
+                <span class="stat-label">Latency</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+      <h2>Ready to automate?</h2>
+      <p class="section-subtitle">Start your free trial today.</p>
+
+      <form class="contact-form">
+        <div class="form-group">
+          <label for="service-select">Select Service</label>
+          <select id="service-select" appearance="base-select">
+            <option value="">Choose an AI agent...</option>
+            <option value="email">Email Automation</option>
+            <option value="lead">Lead Scraper</option>
+            <option value="workflow">n8n Workflow</option>
+            <option value="analytics">Data Analytics</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="email">Work Email</label>
+          <input type="email" id="email" placeholder="you@company.com" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-large">Start Free Trial</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-content">
+      <p class="copyright">&copy; 2026 AutoAI. Designed in California.</p>
+      <nav class="footer-nav">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Support</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Minimal JS for scroll-based header transformation (under 20 lines) -->
+  <script src="main.js"></script>
+</body>
+</html>
