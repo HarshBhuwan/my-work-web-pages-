@@ -1,0 +1,829 @@
+/* ==========================================================================
+   AI Automation Service Dashboard -  Pro Design Language
+   ==========================================================================
+   Features demonstrated:
+   - Fluid Header with Dynamic Island transformation
+   - Scroll-Driven Hero animations using view-timeline
+   - Glassmorphism Bento cards with frosted glass effect
+   - Apple Typography with letter-spacing: -0.02em
+   - Spring animations using CSS animation-timing-function
+   - OKLCH colors with 10% opacity for glass effect
+   - Glowing 1px borders on hover
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   CSS Custom Properties - Apple-inspired Design System
+   -------------------------------------------------------------------------- */
+:root {
+  /* Apple-style neutral palette in OKLCH */
+  --color-white: oklch(1 0 0);
+  --color-black: oklch(0.1 0 0);
+
+  /* Primary brand - Apple Blue */
+  --color-primary: oklch(0.55 0.2 260);
+  --color-primary-light: oklch(0.65 0.18 260);
+  --color-primary-glow: oklch(0.55 0.2 260 / 0.4);
+
+  /* Backgrounds with light-dark() for automatic theme switching */
+  --bg-primary: light-dark(oklch(0.98 0.005 260), oklch(0.08 0.01 260));
+  --bg-secondary: light-dark(oklch(0.95 0.01 260), oklch(0.12 0.015 260));
+
+  /* Glass cards: OKLCH with 10% opacity for frosted effect */
+  --glass-bg: light-dark(
+    oklch(1 0 0 / 0.1),
+    oklch(0.2 0.02 260 / 0.1)
+  );
+  --glass-bg-strong: light-dark(
+    oklch(1 0 0 / 0.2),
+    oklch(0.25 0.02 260 / 0.2)
+  );
+
+  /* Text colors */
+  --text-primary: light-dark(oklch(0.15 0.02 260), oklch(0.95 0.01 260));
+  --text-secondary: light-dark(oklch(0.4 0.02 260), oklch(0.7 0.02 260));
+  --text-tertiary: light-dark(oklch(0.6 0.02 260), oklch(0.5 0.02 260));
+
+  /* Borders - subtle, Apple-style */
+  --border-subtle: light-dark(oklch(0.9 0.01 260), oklch(0.25 0.02 260));
+  --border-glow: light-dark(
+    oklch(0.55 0.2 260 / 0.5),
+    oklch(0.55 0.2 260 / 0.8)
+  );
+
+  /* Accent colors for cards in OKLCH */
+  --accent-email: oklch(0.7 0.18 180);
+  --accent-lead: oklch(0.65 0.22 35);
+  --accent-workflow: oklch(0.6 0.22 280);
+  --accent-analytics: oklch(0.65 0.18 145);
+  --accent-health: oklch(0.7 0.16 125);
+
+  /* Spring animation timing - Apple-style ease */
+  --spring-timing: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --spring-smooth: cubic-bezier(0.25, 1, 0.5, 1);
+
+  /* Typography - Apple system stack */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text',
+               'Helvetica Neue', 'Inter', system-ui, sans-serif;
+  --font-mono: 'SF Mono', ui-monospace, 'Cascadia Code', monospace;
+
+  /* Spacing scale */
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1.25rem;
+  --space-lg: 2rem;
+  --space-xl: 4rem;
+  --space-2xl: 6rem;
+
+  /* Border radius - Apple-style smooth curves */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-full: 9999px;
+}
+
+/* --------------------------------------------------------------------------
+   Reset and Base Styles
+   -------------------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.5;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   Fluid Header with Dynamic Island
+   Transforms from full bar to pill shape on scroll
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: var(--space-sm) var(--space-lg);
+  transition: all 0.4s var(--spring-smooth);
+
+  /* Glassmorphism backdrop */
+  background: color-mix(in oklch, var(--bg-primary) 80%, transparent);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid color-mix(in oklch, var(--border-subtle) 50%, transparent);
+}
+
+/* Scrolled state - transforms to Dynamic Island pill */
+.site-header.scrolled {
+  padding: var(--space-xs) var(--space-sm);
+  background: color-mix(in oklch, var(--bg-primary) 90%, transparent);
+}
+
+.site-header.scrolled .header-content {
+  opacity: 0;
+  transform: scale(0.95);
+  pointer-events: none;
+}
+
+.site-header.scrolled .dynamic-island {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.3s var(--spring-smooth);
+}
+
+/* Logo styling */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  text-decoration: none;
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 1.125rem;
+  letter-spacing: -0.02em; /* Apple typography */
+  transition: opacity 0.3s ease;
+}
+
+.logo-icon {
+  color: var(--color-primary);
+  font-size: 1.375rem;
+  display: inline-block;
+}
+
+/* Navigation */
+.main-nav {
+  display: flex;
+  gap: var(--space-lg);
+}
+
+.main-nav a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-full);
+  transition: all 0.2s var(--spring-smooth);
+}
+
+.main-nav a:hover {
+  color: var(--text-primary);
+  background: color-mix(in oklch, var(--color-primary) 10%, transparent);
+}
+
+/* Dynamic Island - Pill shape visible when scrolled */
+.dynamic-island {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  width: 120px;
+  height: 36px;
+  background: color-mix(in oklch, var(--bg-primary) 95%, transparent);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: all 0.4s var(--spring-smooth);
+  pointer-events: none;
+}
+
+.island-logo {
+  color: var(--color-primary);
+  font-size: 1.25rem;
+}
+
+/* --------------------------------------------------------------------------
+   Scroll-Driven Hero Section
+   Visual elements scale smoothly as user scrolls
+   -------------------------------------------------------------------------- */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: var(--space-2xl) var(--space-lg);
+  overflow: hidden;
+
+  /* Scroll timeline for hero scaling effect */
+  view-timeline-name: --hero-scroll;
+  view-timeline-axis: block;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 10;
+  max-width: 800px;
+  /* Animation tied to scroll position */
+  animation: hero-content-scale linear both;
+  animation-timeline: --hero-scroll;
+  animation-range: cover 0% cover 50%;
+}
+
+@keyframes hero-content-scale {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0.8;
+    transform: scale(0.95);
+  }
+}
+
+/* Apple-style typography */
+.hero-eyebrow {
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  margin-bottom: var(--space-sm);
+}
+
+.hero h1 {
+  font-size: clamp(3rem, 12vw, 6rem);
+  font-weight: 700;
+  letter-spacing: -0.02em; /* Apple tight tracking */
+  line-height: 1.05;
+  text-wrap: balance; /* Perfect visual weight */
+  margin-bottom: var(--space-md);
+  background: linear-gradient(
+    135deg,
+    var(--text-primary),
+    color-mix(in oklch, var(--text-primary) 70%, transparent)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-description {
+  font-size: clamp(1.125rem, 3vw, 1.375rem);
+  color: var(--text-secondary);
+  text-wrap: balance;
+  max-width: 600px;
+  margin: 0 auto var(--space-lg);
+}
+
+.hero-cta {
+  display: flex;
+  gap: var(--space-sm);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* --------------------------------------------------------------------------
+   Buttons with Spring Animation
+   -------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-sm) var(--space-lg);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  border-radius: var(--radius-full);
+  border: none;
+  cursor: pointer;
+  transition: all 0.5s var(--spring-timing); /* Spring timing */
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: var(--color-white);
+  box-shadow: 0 4px 20px color-mix(in oklch, var(--color-primary) 30%, transparent);
+}
+
+.btn-primary:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 30px color-mix(in oklch, var(--color-primary) 45%, transparent);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-secondary {
+  background: var(--glass-bg-strong);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(10px);
+}
+
+.btn-secondary:hover {
+  background: var(--glass-bg-strong);
+  border-color: color-mix(in oklch, var(--color-primary) 30%, var(--border-subtle));
+  transform: scale(1.02);
+}
+
+.btn-large {
+  padding: var(--space-md) var(--space-xl);
+  font-size: 1.125rem;
+}
+
+/* --------------------------------------------------------------------------
+   Hero Visual - Gradient Orbs
+   -------------------------------------------------------------------------- */
+.hero-visual {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.gradient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.5;
+  animation: orb-float 20s ease-in-out infinite;
+}
+
+.orb-1 {
+  width: 400px;
+  height: 400px;
+  background: var(--color-primary);
+  top: 10%;
+  left: 10%;
+  animation-delay: 0s;
+}
+
+.orb-2 {
+  width: 300px;
+  height: 300px;
+  background: var(--accent-workflow);
+  bottom: 20%;
+  right: 15%;
+  animation-delay: -7s;
+}
+
+.orb-3 {
+  width: 250px;
+  height: 250px;
+  background: var(--accent-analytics);
+  top: 50%;
+  left: 50%;
+  animation-delay: -14s;
+}
+
+@keyframes orb-float {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  25% {
+    transform: translate(30px, -30px) scale(1.1);
+  }
+  50% {
+    transform: translate(-20px, 20px) scale(0.95);
+  }
+  75% {
+    transform: translate(20px, 30px) scale(1.05);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Bento Section with Glassmorphism Cards
+   -------------------------------------------------------------------------- */
+.bento-section {
+  padding: var(--space-2xl) var(--space-lg);
+  container-type: inline-size;
+}
+
+.bento-section h2 {
+  font-size: clamp(2.5rem, 8vw, 4rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  text-align: center;
+  margin-bottom: var(--space-sm);
+}
+
+.section-subtitle {
+  font-size: clamp(1.125rem, 3vw, 1.375rem);
+  color: var(--text-secondary);
+  text-wrap: balance;
+  text-align: center;
+  max-width: 500px;
+  margin: 0 auto var(--space-xl);
+}
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: var(--space-md);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* --------------------------------------------------------------------------
+   Glassmorphism Bento Cards
+   Frosted glass with OKLCH 10% opacity, glowing 1px border
+   -------------------------------------------------------------------------- */
+.bento-card {
+  position: relative;
+  border-radius: var(--radius-xl);
+  padding: var(--space-md);
+  overflow: hidden;
+  cursor: pointer;
+
+  /* Glassmorphism base */
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+
+  /* 1px border that glows on hover */
+  border: 1px solid var(--border-subtle);
+  transition: all 0.5s var(--spring-timing);
+
+  /* Scroll-driven entry animation */
+  view-timeline-name: --card-enter;
+  view-timeline-axis: block;
+  animation-timeline: --card-enter;
+  animation-name: card-entry;
+  animation-fill-mode: both;
+  animation-range: entry 10% cover 40%;
+}
+
+/* Card hover - glow effect */
+.bento-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  border-color: var(--border-glow);
+  box-shadow:
+    0 20px 60px color-mix(in oklch, var(--color-primary) 15%, transparent),
+    0 0 40px color-mix(in oklch, var(--color-primary) 10%, transparent);
+}
+
+/* Card click - spring animation */
+.bento-card:active {
+  transform: scale(0.98);
+}
+
+/* Glass layer for additional depth */
+.card-glass {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    color-mix(in oklch, var(--color-white) 20%, transparent),
+    transparent
+  );
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.card-content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: var(--space-sm);
+}
+
+.card-icon {
+  font-size: 2.75rem;
+  line-height: 1;
+  margin-bottom: var(--space-xs);
+}
+
+.bento-card h3 {
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.bento-card p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: var(--space-sm);
+  padding-top: var(--space-sm);
+  border-top: 1px solid color-mix(in oklch, var(--border-subtle) 60%, transparent);
+}
+
+/* Badges */
+.badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--radius-full);
+  background: color-mix(in oklch, var(--color-primary) 12%, transparent);
+  color: var(--color-primary);
+  letter-spacing: 0.02em;
+}
+
+.badge.hot {
+  background: color-mix(in oklch, var(--accent-lead) 15%, transparent);
+  color: var(--accent-lead);
+}
+
+.badge.new {
+  background: color-mix(in oklch, var(--accent-analytics) 15%, transparent);
+  color: var(--accent-analytics);
+}
+
+.price {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-tertiary);
+}
+
+/* Card-specific accent glows */
+.card-email:hover { box-shadow: 0 20px 60px color-mix(in oklch, var(--accent-email) 20%, transparent); }
+.card-lead:hover { box-shadow: 0 20px 60px color-mix(in oklch, var(--accent-lead) 20%, transparent); }
+.card-workflow:hover { box-shadow: 0 20px 60px color-mix(in oklch, var(--accent-workflow) 20%, transparent); }
+.card-analytics:hover { box-shadow: 0 20px 60px color-mix(in oklch, var(--accent-analytics) 20%, transparent); }
+.card-health:hover { box-shadow: 0 20px 60px color-mix(in oklch, var(--accent-health) 20%, transparent); }
+
+/* --------------------------------------------------------------------------
+   System Health Card - Pulse Animation
+   -------------------------------------------------------------------------- */
+.health-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 70px;
+  margin-bottom: var(--space-xs);
+}
+
+.status-dot {
+  width: 14px;
+  height: 14px;
+  background: var(--accent-health);
+  border-radius: 50%;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 0 20px color-mix(in oklch, var(--accent-health) 50%, transparent);
+}
+
+.pulse-ring {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: var(--accent-health);
+  border-radius: 50%;
+  animation: pulse-ring 2.5s var(--spring-smooth) infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(3.5);
+    opacity: 0;
+  }
+}
+
+.health-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+
+.stat {
+  text-align: center;
+  padding: var(--space-sm);
+  background: color-mix(in oklch, var(--accent-health) 8%, transparent);
+  border-radius: var(--radius-md);
+  border: 1px solid color-mix(in oklch, var(--accent-health) 20%, var(--border-subtle));
+}
+
+.stat-value {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--accent-health);
+  letter-spacing: -0.02em;
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  color: var(--text-tertiary);
+}
+
+/* --------------------------------------------------------------------------
+   Scroll-Driven Card Entry Animation
+   -------------------------------------------------------------------------- */
+@keyframes card-entry {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Container Query Adjustments
+   -------------------------------------------------------------------------- */
+@container (min-width: 350px) {
+  .bento-card {
+    padding: var(--space-lg);
+  }
+
+  .bento-card h3 {
+    font-size: 1.5rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Contact Section
+   -------------------------------------------------------------------------- */
+.contact-section {
+  padding: var(--space-2xl) var(--space-lg);
+  background: var(--bg-secondary);
+}
+
+.contact-section h2 {
+  font-size: clamp(2.5rem, 8vw, 4rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  text-align: center;
+  margin-bottom: var(--space-sm);
+}
+
+.contact-section .section-subtitle {
+  margin-bottom: var(--space-xl);
+}
+
+.contact-form {
+  max-width: 480px;
+  margin: 0 auto;
+  display: grid;
+  gap: var(--space-md);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.form-group label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+/* Customizable Select (2026 feature) */
+select,
+input[type="email"] {
+  appearance: base-select;
+  padding: var(--space-md);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  color: var(--text-primary);
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  letter-spacing: -0.01em;
+  transition: all 0.3s var(--spring-smooth);
+}
+
+select:focus,
+input[type="email"]:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow:
+    0 0 0 4px color-mix(in oklch, var(--color-primary) 15%, transparent),
+    0 4px 20px color-mix(in oklch, var(--color-primary) 20%, transparent);
+  transform: translateY(-2px);
+}
+
+/* --------------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------------- */
+.site-footer {
+  padding: var(--space-xl) var(--space-lg);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.copyright {
+  color: var(--text-tertiary);
+  font-size: 0.875rem;
+}
+
+.footer-nav {
+  display: flex;
+  gap: var(--space-lg);
+}
+
+.footer-nav a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.875rem;
+  transition: color 0.2s ease;
+}
+
+.footer-nav a:hover {
+  color: var(--text-primary);
+}
+
+/* --------------------------------------------------------------------------
+   Global Media Queries
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  .site-header {
+    padding: var(--space-xs) var(--space-md);
+  }
+
+  .main-nav {
+    gap: var(--space-sm);
+  }
+
+  .main-nav a {
+    font-size: 0.8rem;
+    padding: var(--space-xs) 0.5rem;
+  }
+
+  .hero {
+    padding: var(--space-xl) var(--space-md);
+  }
+
+  .hero-cta {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .btn {
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+    justify-content: center;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Reduced Motion Preference
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
